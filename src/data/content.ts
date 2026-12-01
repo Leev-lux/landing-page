@@ -123,40 +123,363 @@ export const principles: PrincipleItem[] = [
   },
 ];
 
+export type FaqCategory = 'booking' | 'arrival' | 'apartments' | 'long' | 'santiago' | 'owners';
+
+export const faqCategories: { id: FaqCategory; label: Bilingual }[] = [
+  { id: 'booking', label: { es: 'Reservas y pagos', en: 'Bookings & payments' } },
+  { id: 'arrival', label: { es: 'Llegada y salida', en: 'Check-in & check-out' } },
+  { id: 'apartments', label: { es: 'Los apartamentos', en: 'The apartments' } },
+  { id: 'long', label: { es: 'Estadías largas y empresas', en: 'Long stays & companies' } },
+  { id: 'santiago', label: { es: 'Santiago', en: 'Santiago' } },
+  { id: 'owners', label: { es: 'Propietarios', en: 'Owners' } },
+];
+
 export interface FaqItem {
+  category: FaqCategory;
   question: Bilingual;
   answer: Bilingual;
 }
 
 export const faqs: FaqItem[] = [
   {
+    category: 'booking',
     question: {
-      es: '¿Cómo puedo reservar una propiedad de Leev?',
-      en: 'How do I book a Leev property?',
+      es: '¿Cómo puedo reservar un apartamento de Leev?',
+      en: 'How do I book a Leev apartment?',
     },
     answer: {
-      es: 'Explora nuestras propiedades y selecciona el anuncio que mejor se adapte a tus necesidades. Te redirigiremos a su página de Airbnb para consultar los detalles y completar tu reserva a través de Airbnb.',
-      en: 'Explore our properties and select the listing that suits your needs. You’ll be redirected to its Airbnb page to review the details and complete your reservation through Airbnb.',
+      es: 'En la página de Estadías elige el apartamento que te guste y toca "Ver propiedad en Airbnb" para reservar allí. Si el apartamento muestra el botón de WhatsApp, escríbenos y te ayudamos a reservar directamente.',
+      en: 'On the Stays page, pick the apartment you like and tap "View property on Airbnb" to book there. If the apartment shows the WhatsApp button, message us and we will help you book directly.',
     },
   },
   {
+    category: 'booking',
     question: {
-      es: '¿Cómo puedo confirmar la disponibilidad?',
-      en: 'How can I confirm availability?',
+      es: '¿Cómo sé si un apartamento está disponible en mis fechas?',
+      en: 'How do I know if an apartment is available on my dates?',
     },
     answer: {
-      es: 'La disponibilidad y las tarifas dependen de la propiedad y de las fechas de tu viaje. Consulta el anuncio correspondiente en Airbnb para ver la información actualizada o contacta a Leev si necesitas orientación.',
-      en: 'Availability and rates depend on the property and your travel dates. Check the individual Airbnb listing for the most current information, or contact Leev for assistance.',
+      es: 'El calendario de cada anuncio en Airbnb muestra la disponibilidad y la tarifa al día. Si no encuentras fechas o el apartamento no tiene anuncio publicado, escríbenos por WhatsApp con tus fechas y número de personas.',
+      en: 'Each Airbnb listing calendar shows up-to-date availability and rates. If you can\'t find dates, or the apartment has no published listing, message us on WhatsApp with your dates and number of guests.',
     },
   },
   {
+    category: 'booking',
     question: {
-      es: '¿Cuál es la diferencia entre una estadía corta y una larga?',
-      en: 'What is the difference between a short-term and long-term stay?',
+      es: '¿Puedo reservar directamente con Leev sin usar Airbnb?',
+      en: 'Can I book directly with Leev instead of Airbnb?',
     },
     answer: {
-      es: 'Las estadías cortas son ideales para visitas breves y escapadas, mientras que las largas están dirigidas a quienes necesitan alojamiento durante un período prolongado. Las tarifas y condiciones dependen de la propiedad y de la duración de la estadía.',
-      en: 'Short-term stays are suited to brief visits and getaways, while long-term stays are intended for guests who need accommodation for an extended period. Rates and conditions depend on the property and the length of stay.',
+      es: 'Sí, puedes escribirnos por WhatsApp para consultar una reserva directa. Te confirmamos disponibilidad, tarifa y forma de pago según el apartamento y las fechas.',
+      en: 'Yes, you can message us on WhatsApp to ask about a direct booking. We will confirm availability, rate and payment method for the apartment and dates.',
+    },
+  },
+  {
+    category: 'booking',
+    question: {
+      es: '¿Qué formas de pago aceptan?',
+      en: 'What payment methods do you accept?',
+    },
+    answer: {
+      es: 'Si reservas por Airbnb, el pago se hace dentro de Airbnb con los métodos que la plataforma acepta. Para reservas directas, te indicamos por WhatsApp las opciones disponibles.',
+      en: 'If you book on Airbnb, you pay inside Airbnb with the methods it accepts. For direct bookings, we will share the available options on WhatsApp.',
+    },
+  },
+  {
+    category: 'booking',
+    question: {
+      es: '¿Cuál es la política de cancelación?',
+      en: 'What is the cancellation policy?',
+    },
+    answer: {
+      es: 'Cada anuncio de Airbnb muestra su política de cancelación antes de reservar. Revísala en la página del apartamento; si reservaste directamente, te la enviamos por escrito al confirmar.',
+      en: 'Each Airbnb listing shows its cancellation policy before you book. Check it on the apartment page; for direct bookings we send it to you in writing when we confirm.',
+    },
+  },
+  {
+    category: 'booking',
+    question: {
+      es: '¿El precio incluye la limpieza y los impuestos?',
+      en: 'Does the price include cleaning and taxes?',
+    },
+    answer: {
+      es: 'En Airbnb verás el total antes de pagar, con la tarifa de limpieza y los cargos aplicables desglosados. Para reservas directas te enviamos el total por escrito antes de confirmar.',
+      en: 'On Airbnb you see the full total before paying, with cleaning and any applicable fees itemized. For direct bookings we send you the total in writing before confirming.',
+    },
+  },
+  {
+    category: 'booking',
+    question: {
+      es: '¿Puedo reservar para otra persona?',
+      en: 'Can I book for someone else?',
+    },
+    answer: {
+      es: 'Sí. Indícanos el nombre de la persona que se hospedará y su número de contacto para coordinar la llegada con ella.',
+      en: 'Yes. Let us know the name of the person staying and their contact number so we can coordinate their arrival.',
+    },
+  },
+  {
+    category: 'arrival',
+    question: {
+      es: '¿A qué hora es la entrada y la salida?',
+      en: 'What are the check-in and check-out times?',
+    },
+    answer: {
+      es: 'Los horarios aparecen en cada anuncio de Airbnb y en tu confirmación. Antes de llegar te enviamos las instrucciones con la hora exacta.',
+      en: 'Times are shown on each Airbnb listing and in your confirmation. Before you arrive we send you instructions with the exact time.',
+    },
+  },
+  {
+    category: 'arrival',
+    question: {
+      es: '¿Puedo entrar más temprano o salir más tarde?',
+      en: 'Can I check in early or check out late?',
+    },
+    answer: {
+      es: 'Escríbenos antes de tu llegada. Si el apartamento está listo y no hay otra reserva ese día, hacemos lo posible por darte entrada temprana o salida tardía.',
+      en: 'Message us before you arrive. If the apartment is ready and there is no other booking that day, we do our best to offer early check-in or late check-out.',
+    },
+  },
+  {
+    category: 'arrival',
+    question: {
+      es: '¿Cómo recibo las llaves o el acceso?',
+      en: 'How do I get the keys or access?',
+    },
+    answer: {
+      es: 'Antes de tu llegada te enviamos por mensaje las instrucciones de acceso del edificio y del apartamento, con la dirección y la ubicación en el mapa.',
+      en: 'Before you arrive we message you the building and apartment access instructions, with the address and map location.',
+    },
+  },
+  {
+    category: 'arrival',
+    question: {
+      es: '¿Qué pasa si mi vuelo llega muy tarde?',
+      en: 'What if my flight arrives very late?',
+    },
+    answer: {
+      es: 'No hay problema. Avísanos tu hora estimada de llegada y te dejamos todo coordinado. Los edificios en Santiago cuentan con personal de seguridad en la entrada.',
+      en: 'No problem. Tell us your estimated arrival time and we will have everything arranged. Our Santiago buildings have security staff at the entrance.',
+    },
+  },
+  {
+    category: 'arrival',
+    question: {
+      es: '¿Hay parqueo?',
+      en: 'Is there parking?',
+    },
+    answer: {
+      es: 'La mayoría de nuestros edificios tienen parqueo para residentes y huéspedes. Cada anuncio indica si incluye parqueo; si vienes en carro, avísanos para confirmarlo.',
+      en: 'Most of our buildings have parking for residents and guests. Each listing says whether parking is included; if you are driving, let us know so we can confirm.',
+    },
+  },
+  {
+    category: 'arrival',
+    question: {
+      es: '¿Cómo llego desde el Aeropuerto del Cibao?',
+      en: 'How do I get there from Cibao Airport?',
+    },
+    answer: {
+      es: 'El aeropuerto queda a unos 20–25 minutos en carro de los edificios del centro de Santiago y a pocos minutos de 8 Brothers Tower. En la Guía de Santiago encontrarás agencias de rent a car junto al aeropuerto.',
+      en: 'The airport is about 20–25 minutes by car from our central Santiago buildings and a few minutes from 8 Brothers Tower. The Santiago Guide lists car rental agencies next to the airport.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Qué incluye el apartamento?',
+      en: 'What does the apartment include?',
+    },
+    answer: {
+      es: 'Todos están amueblados y listos para vivir: cocina equipada, ropa de cama y toallas, internet y aire acondicionado. La lista exacta de cada uno está en su anuncio de Airbnb.',
+      en: 'All are furnished and ready to live in: equipped kitchen, bed linen and towels, internet and air conditioning. Each listing on Airbnb has the exact list.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Los apartamentos tienen wifi?',
+      en: 'Do the apartments have Wi-Fi?',
+    },
+    answer: {
+      es: 'Sí. Recibirás el nombre de la red y la contraseña con tus instrucciones de llegada.',
+      en: 'Yes. You will receive the network name and password with your arrival instructions.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Hay piscina o gimnasio?',
+      en: 'Is there a pool or gym?',
+    },
+    answer: {
+      es: 'Varios edificios tienen piscina en la azotea con vista a la ciudad, como Soha Panorama, Soha Suites, TH Trinitaria y Torre Rialto. Las amenidades de cada edificio se detallan en su anuncio.',
+      en: 'Several buildings have a rooftop pool with city views, such as Soha Panorama, Soha Suites, TH Trinitaria and Torre Rialto. Each listing details its building amenities.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Son seguros los edificios?',
+      en: 'Are the buildings safe?',
+    },
+    answer: {
+      es: 'Nuestros apartamentos están en edificios residenciales con acceso controlado y seguridad en la entrada, en zonas céntricas de Santiago.',
+      en: 'Our apartments are in residential buildings with controlled access and front-desk security, in central areas of Santiago.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Se permiten mascotas?',
+      en: 'Are pets allowed?',
+    },
+    answer: {
+      es: 'Depende del edificio y del apartamento. Escríbenos antes de reservar y te decimos cuáles aceptan mascotas.',
+      en: 'It depends on the building and apartment. Message us before booking and we will tell you which ones accept pets.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Puedo recibir visitas o hacer reuniones?',
+      en: 'Can I have visitors or host gatherings?',
+    },
+    answer: {
+      es: 'Las fiestas y eventos no están permitidos para respetar a los vecinos. Las visitas deben seguir las normas de cada edificio, que te compartimos al llegar.',
+      en: 'Parties and events are not allowed out of respect for neighbors. Visitors must follow each building\'s rules, which we share when you arrive.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Qué apartamento me conviene si viajo con mi familia?',
+      en: 'Which apartment suits me if I travel with family?',
+    },
+    answer: {
+      es: 'En Estadías toca el filtro "Familias" para ver los apartamentos de 2 habitaciones o más, como los de 8 Brothers Tower, Soha Panorama o Villa Santorini en La Romana.',
+      en: 'On the Stays page tap the "Families" filter to see apartments with 2 or more bedrooms, such as those at 8 Brothers Tower, Soha Panorama or Villa Santorini in La Romana.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Qué hago si algo no funciona durante mi estadía?',
+      en: 'What if something stops working during my stay?',
+    },
+    answer: {
+      es: 'Escríbenos por WhatsApp o por Airbnb y lo resolvemos lo antes posible. Estamos pendientes durante toda tu estadía.',
+      en: 'Message us on WhatsApp or Airbnb and we will fix it as soon as possible. We are available throughout your stay.',
+    },
+  },
+  {
+    category: 'apartments',
+    question: {
+      es: '¿Se hace limpieza durante la estadía?',
+      en: 'Is there cleaning during the stay?',
+    },
+    answer: {
+      es: 'Cada apartamento se entrega limpio y preparado. En estadías largas podemos coordinar limpiezas adicionales; pregúntanos por la frecuencia y el costo.',
+      en: 'Every apartment is delivered clean and ready. For long stays we can arrange extra cleanings; ask us about frequency and cost.',
+    },
+  },
+  {
+    category: 'long',
+    question: {
+      es: '¿Alquilan por semanas o meses?',
+      en: 'Do you rent by the week or month?',
+    },
+    answer: {
+      es: 'Sí. Tenemos apartamentos amueblados para estadías de semanas o meses. En Estadías usa el filtro "Estadías largas" y escríbenos para una tarifa según la duración.',
+      en: 'Yes. We have furnished apartments for stays of weeks or months. Use the "Long stays" filter on the Stays page and message us for a rate based on the length of stay.',
+    },
+  },
+  {
+    category: 'long',
+    question: {
+      es: '¿Hay descuento por estadías largas?',
+      en: 'Is there a discount for long stays?',
+    },
+    answer: {
+      es: 'Muchos anuncios aplican descuentos semanales o mensuales en Airbnb. Para estadías largas directas, consúltanos y te damos una tarifa especial.',
+      en: 'Many listings apply weekly or monthly discounts on Airbnb. For direct long stays, ask us and we will give you a special rate.',
+    },
+  },
+  {
+    category: 'long',
+    question: {
+      es: '¿Trabajan con empresas?',
+      en: 'Do you work with companies?',
+    },
+    answer: {
+      es: 'Sí. Alojamos a profesionales y equipos de trabajo. Escríbenos con las fechas y la cantidad de personas y te preparamos una propuesta.',
+      en: 'Yes. We host professionals and work teams. Send us the dates and number of people and we will prepare a proposal.',
+    },
+  },
+  {
+    category: 'long',
+    question: {
+      es: '¿Pueden emitir factura?',
+      en: 'Can you issue an invoice?',
+    },
+    answer: {
+      es: 'Si reservas por Airbnb, puedes descargar el recibo desde tu cuenta. Para reservas directas o de empresas, consúltanos por WhatsApp.',
+      en: 'If you book on Airbnb, you can download the receipt from your account. For direct or corporate bookings, ask us on WhatsApp.',
+    },
+  },
+  {
+    category: 'santiago',
+    question: {
+      es: '¿Están cerca de restaurantes y supermercados?',
+      en: 'Are you close to restaurants and supermarkets?',
+    },
+    answer: {
+      es: 'Sí. La mayoría de nuestros edificios están en zonas céntricas, cerca de supermercados, farmacias, restaurantes y centros comerciales. En la Guía de Santiago verás qué tienes cerca y a cuántos minutos.',
+      en: 'Yes. Most of our buildings are in central areas near supermarkets, pharmacies, restaurants and malls. The Santiago Guide shows what is nearby and how many minutes away.',
+    },
+  },
+  {
+    category: 'santiago',
+    question: {
+      es: '¿Necesito carro para moverme en Santiago?',
+      en: 'Do I need a car to get around Santiago?',
+    },
+    answer: {
+      es: 'No es indispensable: hay taxis y aplicaciones de transporte. Si prefieres manejar, en la Guía de Santiago tienes una lista de rent a car con sus teléfonos.',
+      en: 'It isn\'t essential: there are taxis and ride-hailing apps. If you prefer to drive, the Santiago Guide lists car rental agencies with their phone numbers.',
+    },
+  },
+  {
+    category: 'santiago',
+    question: {
+      es: '¿Qué puedo visitar en Santiago?',
+      en: 'What can I visit in Santiago?',
+    },
+    answer: {
+      es: 'El Monumento a los Héroes de la Restauración, el Centro León, la Calle del Sol y, en temporada, un juego de las Águilas en el Estadio Cibao. Encuéntralos en la Guía de Santiago.',
+      en: 'The Monument to the Heroes of the Restoration, Centro León, Calle del Sol and, in season, an Águilas game at Estadio Cibao. Find them in the Santiago Guide.',
+    },
+  },
+  {
+    category: 'owners',
+    question: {
+      es: 'Tengo un apartamento, ¿Leev puede administrarlo?',
+      en: 'I own an apartment. Can Leev manage it?',
+    },
+    answer: {
+      es: 'Sí. Escríbenos por WhatsApp con la ubicación y las características del apartamento y te explicamos cómo trabajamos con propietarios.',
+      en: 'Yes. Message us on WhatsApp with the location and details of your apartment and we will explain how we work with owners.',
+    },
+  },
+  {
+    category: 'owners',
+    question: {
+      es: '¿Mi apartamento tiene que estar amueblado?',
+      en: 'Does my apartment need to be furnished?',
+    },
+    answer: {
+      es: 'Conversemos. Te orientamos sobre lo que necesita el apartamento para recibir huéspedes y estar listo para alquilarse.',
+      en: 'Let\'s talk. We will guide you on what the apartment needs to host guests and be ready to rent.',
     },
   },
 ];

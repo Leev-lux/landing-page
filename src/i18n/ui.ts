@@ -220,6 +220,8 @@ export const ui = {
   faq: {
     eyebrow: { es: 'Preguntas frecuentes', en: 'FAQ' },
     title: { es: 'Preguntas frecuentes', en: 'Frequently Asked Questions' },
+    more: { es: '¿No encontraste tu respuesta?', en: "Didn't find your answer?" },
+    ask: { es: 'Pregúntanos por WhatsApp', en: 'Ask us on WhatsApp' },
   },
 
   finalCta: {
