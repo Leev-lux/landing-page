@@ -49,7 +49,7 @@ const L = {
   bedrooms: { es: 'hab.', en: 'bd' },
   guests: (n: number, l: Lang) => (l === 'es' ? `hasta ${n} huéspedes` : `up to ${n} guests`),
   book: { es: 'Reserva', en: 'Book' },
-  whatsapp: { es: 'consulta por WhatsApp (849-214-8400)', en: 'ask on WhatsApp (+1 849-214-8400)' },
+  whatsapp: { es: 'Reserva por WhatsApp (849-214-8400)', en: 'Book on WhatsApp (+1 849-214-8400)' },
   walk: { es: 'a pie', en: 'walk' },
   drive: { es: 'en carro', en: 'drive' },
 };
