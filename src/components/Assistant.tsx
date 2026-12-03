@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { MessageCircle, Send, Sparkles, X } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
 import { whatsappPrefilled } from '../data/properties';
-import { detectLang, localAnswer } from '../assistant/knowledge';
+import { detectLang } from '../assistant/knowledge';
+import { smartAnswer } from '../assistant/smart';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
@@ -60,7 +61,7 @@ export function Assistant() {
     if (!reply) {
       // Without AI: answer from the FAQ, or hand over to the team.
       const l = detectLang(question, lang);
-      reply = localAnswer(question, l) ?? a.noAnswer[l];
+      reply = smartAnswer(question, l) ?? a.noAnswer[l];
     }
     setMessages([...next, { role: 'assistant', content: reply }]);
     setBusy(false);

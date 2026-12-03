@@ -13,8 +13,8 @@ export const ui = {
     subtitle: { es: 'Asistente virtual · Responde al instante', en: 'Virtual assistant · Instant answers' },
     close: { es: 'Cerrar chat', en: 'Close chat' },
     welcome: {
-      es: '¡Hola! Soy el asistente virtual de Leev. Pregúntame sobre nuestros apartamentos, reservas, llegada o qué hacer en Santiago. También puedes escribirme en inglés.',
-      en: "Hi! I'm Leev's virtual assistant. Ask me about our apartments, bookings, check-in or things to do in Santiago. You can also write to me in Spanish.",
+      es: '¡Hola! Soy el asistente virtual de Leev. Te recomiendo apartamentos según tu viaje, te doy los datos de cada uno, te digo qué tienes cerca y respondo tus dudas sobre reservas y llegada. También puedes escribirme en inglés.',
+      en: "Hi! I'm Leev's virtual assistant. I can recommend apartments for your trip, give you the details of each one, show you what's nearby and answer questions about bookings and check-in. You can also write to me in Spanish.",
     },
     placeholder: { es: 'Escribe tu pregunta…', en: 'Type your question…' },
     send: { es: 'Enviar', en: 'Send' },
@@ -25,10 +25,11 @@ export const ui = {
       en: "I don't have that answer yet. Message our team on WhatsApp at +1 849-214-8400 and they will help you right away.",
     },
     suggestions: [
+      { es: 'Somos 6, ¿qué me recomiendas?', en: 'We are 6, what do you recommend?' },
+      { es: 'Supermercado cerca de Soha Panorama', en: 'Supermarket near Soha Panorama' },
+      { es: 'Rent a car en el aeropuerto', en: 'Car rental at the airport' },
       { es: '¿A qué hora es la entrada?', en: 'What time is check-in?' },
       { es: '¿Aceptan mascotas?', en: 'Are pets allowed?' },
-      { es: 'Busco apartamento para mi familia', en: "I'm looking for a family apartment" },
-      { es: '¿Cómo llego desde el aeropuerto?', en: 'How do I get there from the airport?' },
     ],
   },
   stayTypes: {

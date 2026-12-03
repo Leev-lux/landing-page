@@ -111,7 +111,7 @@ function normalize(text: string, useSynonyms = false): string[] {
 
 export function detectLang(text: string, fallback: Lang): Lang {
   const t = ` ${text.toLowerCase()} `;
-  const en = (t.match(/\s(the|is|are|do|does|can|how|what|where|when|which|you|have|there|pets?|parking|available|price)\s/g) || []).length;
+  const en = (t.match(/\s(the|is|are|do|does|can|how|what|where|when|which|you|have|there|pets?|parking|available|price|tell|about|me|we|need|looking|near|any|i)\s/g) || []).length;
   const es = (t.match(/\s(el|la|los|las|es|hay|puedo|cómo|como|qué|que|dónde|donde|cuál|tienen|mascotas|precio)\s/g) || []).length;
   if (en > es) return 'en';
   if (es > en) return 'es';
