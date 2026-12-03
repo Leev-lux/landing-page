@@ -7,6 +7,30 @@ export const ui = {
     en: 'Luxury stays in Santiago, D.R.',
   },
 
+  assistant: {
+    open: { es: 'Pregúntale a Leev', en: 'Ask Leev' },
+    title: { es: 'Asistente Leev', en: 'Leev Assistant' },
+    subtitle: { es: 'Asistente virtual · Responde al instante', en: 'Virtual assistant · Instant answers' },
+    close: { es: 'Cerrar chat', en: 'Close chat' },
+    welcome: {
+      es: '¡Hola! Soy el asistente virtual de Leev. Pregúntame sobre nuestros apartamentos, reservas, llegada o qué hacer en Santiago. También puedes escribirme en inglés.',
+      en: "Hi! I'm Leev's virtual assistant. Ask me about our apartments, bookings, check-in or things to do in Santiago. You can also write to me in Spanish.",
+    },
+    placeholder: { es: 'Escribe tu pregunta…', en: 'Type your question…' },
+    send: { es: 'Enviar', en: 'Send' },
+    typing: { es: 'Escribiendo', en: 'Typing' },
+    human: { es: 'Prefiero hablar con una persona por WhatsApp', en: "I'd rather talk to a person on WhatsApp" },
+    noAnswer: {
+      es: 'No tengo esa respuesta todavía. Escríbele a nuestro equipo por WhatsApp al 849-214-8400 y te ayudan enseguida.',
+      en: "I don't have that answer yet. Message our team on WhatsApp at +1 849-214-8400 and they will help you right away.",
+    },
+    suggestions: [
+      { es: '¿A qué hora es la entrada?', en: 'What time is check-in?' },
+      { es: '¿Aceptan mascotas?', en: 'Are pets allowed?' },
+      { es: 'Busco apartamento para mi familia', en: "I'm looking for a family apartment" },
+      { es: '¿Cómo llego desde el aeropuerto?', en: 'How do I get there from the airport?' },
+    ],
+  },
   stayTypes: {
     label: { es: 'Tipo de estadía', en: 'Type of stay' },
     all: { es: 'Todos', en: 'All' },

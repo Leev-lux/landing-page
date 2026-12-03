@@ -3,6 +3,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { LandingPage } from './components/LandingPage';
 import { LegalPage } from './components/LegalPage';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { Assistant } from './components/Assistant';
 import { privacySections, termsSections } from './data/legal';
 import { ui } from './i18n/ui';
 import { legalPaths, navigateTo, pageForPath, type PageId } from './routes';
@@ -67,6 +68,7 @@ function App() {
         <>
           <LandingPage page={route} />
           <WhatsAppButton />
+          <Assistant />
         </>
       )}
     </LanguageProvider>
