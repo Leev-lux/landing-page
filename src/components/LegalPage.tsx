@@ -15,6 +15,10 @@ export function LegalPage({ title, sections }: LegalPageProps) {
     window.scrollTo(0, 0);
   }, []);
 
+  useEffect(() => {
+    document.title = `${t(title)} | Leev Luxury Stays`;
+  }, [title, t]);
+
   return (
     <div className="min-h-screen bg-warm-white pt-[72px]">
       <article className="container-leev max-w-3xl py-16 lg:py-24">

@@ -37,9 +37,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = lang === 'es'
-      ? 'Leev Luxury Stays | Apartamentos amueblados en Santiago'
-      : 'Leev Luxury Stays | Furnished Apartments in Santiago';
+    // The tab title is set by each page (LandingPage / LegalPage).
     setMetaDescription(
       lang === 'es'
         ? 'Descubre apartamentos amueblados en Santiago, República Dominicana, para estadías cortas y largas con Leev Luxury Stays.'

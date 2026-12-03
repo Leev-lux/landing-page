@@ -39,6 +39,12 @@ export function LandingPage({ page }: { page: PageId }) {
     <>
       <Header current={page} />
       <main className={page === 'home' ? '' : 'pt-[72px]'}>
+        {/* One main heading per page for Google and screen readers (the home page has it in the Hero). */}
+        {page !== 'home' && (
+          <h1 className="sr-only">
+            {t(ui.nav[titles[page]])} | Leev Luxury Stays
+          </h1>
+        )}
         {page === 'home' && (
           <>
             <Hero />
