@@ -42,13 +42,28 @@ export function Header({ current }: { current: PageId }) {
     scrollToSection('contacto');
   };
 
+  // With the phone menu open the whole header becomes frosted glass: the page
+  // shows through, blurred. (The blur lives on the header only; a second blur
+  // on the menu panel would not see the page behind it.)
   const headerClass = `fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-    scrolled
-      ? 'bg-warm-white/95 shadow-[0_1px_0_0_rgba(30,30,30,0.06)] backdrop-blur-md'
-      : 'bg-warm-white/70 backdrop-blur-sm'
+    menuOpen
+      ? 'bg-warm-white/55 shadow-[0_12px_40px_-12px_rgba(34,51,42,0.25)] backdrop-blur-xl backdrop-saturate-150'
+      : scrolled
+        ? 'bg-warm-white/95 shadow-[0_1px_0_0_rgba(30,30,30,0.06)] backdrop-blur-md'
+        : 'bg-warm-white/70 backdrop-blur-sm'
   }`;
 
   return (
+    <>
+    {/* Soft shade over the page while the phone menu is open; tapping it closes the menu. */}
+    {menuOpen && (
+      <div
+        className="fixed inset-0 z-40 bg-charcoal/10 animate-fade-in lg:hidden"
+        style={{ animationDuration: '250ms' }}
+        onClick={() => setMenuOpen(false)}
+        aria-hidden="true"
+      />
+    )}
     <header className={headerClass}>
       <div className="container-leev flex h-[72px] items-center justify-between gap-4">
         <a
@@ -115,14 +130,14 @@ export function Header({ current }: { current: PageId }) {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden animate-slide-down bg-warm-white border-t border-charcoal/5"
+          className="lg:hidden animate-slide-down border-t border-white/40"
         >
-          <nav className="container-leev flex flex-col gap-1 py-4" aria-label="Mobile">
+          <nav className="container-leev flex flex-col gap-1 pb-6 pt-4" aria-label="Mobile">
             <a
               href="/"
               onClick={closeMenu}
-              className={`rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-beige/40 ${
-                current === 'home' ? 'bg-beige/40 text-charcoal' : 'text-charcoal/85'
+              className={`rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-white/50 ${
+                current === 'home' ? 'bg-white/60 text-charcoal' : 'text-charcoal'
               }`}
             >
               {t(ui.nav.home)}
@@ -133,8 +148,8 @@ export function Header({ current }: { current: PageId }) {
                 href={link.href}
                 onClick={closeMenu}
                 aria-current={current === link.page ? 'page' : undefined}
-                className={`rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-beige/40 ${
-                  current === link.page ? 'bg-beige/40 text-charcoal' : 'text-charcoal/85'
+                className={`rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-white/50 ${
+                  current === link.page ? 'bg-white/60 text-charcoal' : 'text-charcoal'
                 }`}
               >
                 {t(link.label)}
@@ -143,7 +158,7 @@ export function Header({ current }: { current: PageId }) {
             <a
               href="#contacto"
               onClick={goToContact}
-              className="rounded-xl px-4 py-3 text-base font-medium text-charcoal/85 transition-colors hover:bg-beige/40"
+              className="rounded-xl px-4 py-3 text-base font-medium text-charcoal transition-colors hover:bg-white/50"
             >
               {t(ui.nav.contact)}
             </a>
@@ -158,5 +173,6 @@ export function Header({ current }: { current: PageId }) {
         </div>
       )}
     </header>
+    </>
   );
 }
