@@ -110,9 +110,10 @@ function normalize(text: string, useSynonyms = false): string[] {
 }
 
 export function detectLang(text: string, fallback: Lang): Lang {
-  const t = ` ${text.toLowerCase()} `;
-  const en = (t.match(/\s(the|is|are|do|does|can|how|what|where|when|which|you|have|there|pets?|parking|available|price|tell|about|me|we|need|looking|near|any|i)\s/g) || []).length;
-  const es = (t.match(/\s(el|la|los|las|es|hay|puedo|cómo|como|qué|que|dónde|donde|cuál|tienen|mascotas|precio)\s/g) || []).length;
+  // Spaces instead of punctuation, so "¿qué" and "6," count as words.
+  const t = ` ${text.toLowerCase().replace(/[¿?¡!.,;:()"']/g, ' ')} `.replace(/\s+/g, '  ');
+  const en = (t.match(/\s(the|is|are|do|does|can|how|what|where|when|which|you|have|there|pets?|parking|available|price|tell|about|we|need|looking|near|any|i|my|for|guests?|people)\s/g) || []).length;
+  const es = (t.match(/\s(el|la|los|las|es|hay|puedo|cómo|como|qué|que|dónde|donde|cuál|cuántas?|tienen|tiene|mascotas|precio|somos|recomiendas?|quiero|necesito|busco|cerca|para|de|del|con|un|una|habitaciones|personas|familia)\s/g) || []).length;
   if (en > es) return 'en';
   if (es > en) return 'es';
   return fallback;
