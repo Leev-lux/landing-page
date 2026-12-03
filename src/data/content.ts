@@ -181,8 +181,8 @@ export const faqs: FaqItem[] = [
       en: 'What payment methods do you accept?',
     },
     answer: {
-      es: 'Si reservas por Airbnb, el pago se hace dentro de Airbnb con los métodos que la plataforma acepta. Para reservas directas, te indicamos por WhatsApp las opciones disponibles.',
-      en: 'If you book on Airbnb, you pay inside Airbnb with the methods it accepts. For direct bookings, we will share the available options on WhatsApp.',
+      es: 'Si reservas por Airbnb, el pago se hace en la plataforma al momento de reservar. Si reservas directamente con Leev, aceptamos transferencia bancaria y efectivo.',
+      en: 'If you book on Airbnb, you pay on the platform at the time of booking. If you book directly with Leev, we accept bank transfer and cash.',
     },
   },
   {
@@ -225,8 +225,8 @@ export const faqs: FaqItem[] = [
       en: 'What are the check-in and check-out times?',
     },
     answer: {
-      es: 'Los horarios aparecen en cada anuncio de Airbnb y en tu confirmación. Antes de llegar te enviamos las instrucciones con la hora exacta.',
-      en: 'Times are shown on each Airbnb listing and in your confirmation. Before you arrive we send you instructions with the exact time.',
+      es: 'La entrada es de 5:00 p. m. a 10:00 p. m. y la salida es hasta la 1:00 p. m. Si llegas fuera de ese horario, avísanos y coordinamos tu llegada.',
+      en: 'Check-in is from 5:00 p.m. to 10:00 p.m. and check-out is until 1:00 p.m. If you arrive outside those hours, let us know and we will arrange your arrival.',
     },
   },
   {
@@ -236,8 +236,8 @@ export const faqs: FaqItem[] = [
       en: 'Can I check in early or check out late?',
     },
     answer: {
-      es: 'Escríbenos antes de tu llegada. Si el apartamento está listo y no hay otra reserva ese día, hacemos lo posible por darte entrada temprana o salida tardía.',
-      en: 'Message us before you arrive. If the apartment is ready and there is no other booking that day, we do our best to offer early check-in or late check-out.',
+      es: 'Escríbenos antes de tu llegada. Si el apartamento está listo y no hay otra reserva ese día, hacemos lo posible por darte entrada antes de las 5:00 p. m. o salida después de la 1:00 p. m.',
+      en: 'Message us before you arrive. If the apartment is ready and there is no other booking that day, we do our best to let you check in before 5:00 p.m. or check out after 1:00 p.m.',
     },
   },
   {
@@ -258,8 +258,8 @@ export const faqs: FaqItem[] = [
       en: 'What if my flight arrives very late?',
     },
     answer: {
-      es: 'No hay problema. Avísanos tu hora estimada de llegada y te dejamos todo coordinado. Los edificios en Santiago cuentan con personal de seguridad en la entrada.',
-      en: 'No problem. Tell us your estimated arrival time and we will have everything arranged. Our Santiago buildings have security staff at the entrance.',
+      es: 'No hay problema: recibimos huéspedes que llegan de madrugada. Avísanos tu hora estimada de llegada y te esperamos. Todos nuestros edificios tienen seguridad en la entrada.',
+      en: 'No problem: we welcome guests who arrive in the early hours. Tell us your estimated arrival time and we will be ready for you. All our buildings have security at the entrance.',
     },
   },
   {
@@ -269,8 +269,8 @@ export const faqs: FaqItem[] = [
       en: 'Is there parking?',
     },
     answer: {
-      es: 'La mayoría de nuestros edificios tienen parqueo para residentes y huéspedes. Cada anuncio indica si incluye parqueo; si vienes en carro, avísanos para confirmarlo.',
-      en: 'Most of our buildings have parking for residents and guests. Each listing says whether parking is included; if you are driving, let us know so we can confirm.',
+      es: 'Sí. Todos nuestros edificios tienen parqueo. Si vienes en carro, avísanos para indicarte dónde estacionar.',
+      en: 'Yes. All our buildings have parking. If you are driving, let us know and we will tell you where to park.',
     },
   },
   {
@@ -291,8 +291,8 @@ export const faqs: FaqItem[] = [
       en: 'What does the apartment include?',
     },
     answer: {
-      es: 'Todos están amueblados y listos para vivir: cocina equipada, ropa de cama y toallas, internet y aire acondicionado. La lista exacta de cada uno está en su anuncio de Airbnb.',
-      en: 'All are furnished and ready to live in: equipped kitchen, bed linen and towels, internet and air conditioning. Each listing on Airbnb has the exact list.',
+      es: 'Todos están amueblados y listos para vivir, con aire acondicionado, internet, cocina equipada, ropa de cama y toallas. La lista completa de cada uno está en su anuncio de Airbnb.',
+      en: 'All are furnished and ready to live in, with air conditioning, internet, an equipped kitchen, bed linen and towels. Each Airbnb listing has the full list.',
     },
   },
   {
@@ -324,8 +324,8 @@ export const faqs: FaqItem[] = [
       en: 'Are the buildings safe?',
     },
     answer: {
-      es: 'Nuestros apartamentos están en edificios residenciales con acceso controlado y seguridad en la entrada, en zonas céntricas de Santiago.',
-      en: 'Our apartments are in residential buildings with controlled access and front-desk security, in central areas of Santiago.',
+      es: 'Sí. Todos nuestros apartamentos están en edificios residenciales con seguridad en la entrada y acceso controlado, en zonas céntricas.',
+      en: 'Yes. All our apartments are in residential buildings with security at the entrance and controlled access, in central areas.',
     },
   },
   {
@@ -335,8 +335,8 @@ export const faqs: FaqItem[] = [
       en: 'Are pets allowed?',
     },
     answer: {
-      es: 'Depende del edificio y del apartamento. Escríbenos antes de reservar y te decimos cuáles aceptan mascotas.',
-      en: 'It depends on the building and apartment. Message us before booking and we will tell you which ones accept pets.',
+      es: 'Sí, aceptamos mascotas. Avísanos al reservar que viajas con tu mascota para tener todo listo.',
+      en: 'Yes, pets are welcome. Let us know when you book that you are traveling with your pet so we can have everything ready.',
     },
   },
   {
