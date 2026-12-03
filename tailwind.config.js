@@ -28,6 +28,7 @@ export default {
         'fade-in': 'fadeIn 0.7s ease-out both',
         'fade-up': 'fadeUp 0.7s ease-out both',
         'slide-down': 'slideDown 0.3s ease-out both',
+        'slide-in-right': 'slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
       keyframes: {
         fadeIn: {
@@ -41,6 +42,10 @@ export default {
         slideDown: {
           '0%': { opacity: '0', transform: 'translateY(-10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideInRight: {
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(0)' },
         },
       },
     },
