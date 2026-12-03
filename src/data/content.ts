@@ -335,8 +335,8 @@ export const faqs: FaqItem[] = [
       en: 'Are pets allowed?',
     },
     answer: {
-      es: 'Sí, aceptamos mascotas. Avísanos al reservar que viajas con tu mascota para tener todo listo.',
-      en: 'Yes, pets are welcome. Let us know when you book that you are traveling with your pet so we can have everything ready.',
+      es: 'Sí, todos nuestros apartamentos aceptan mascotas. Avísanos al reservar que viajas con tu mascota para tener todo listo.',
+      en: 'Yes, all of our apartments are pet-friendly. Let us know when you book that you are traveling with your pet so we can have everything ready.',
     },
   },
   {

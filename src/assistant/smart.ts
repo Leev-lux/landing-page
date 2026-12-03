@@ -276,7 +276,15 @@ export function smartAnswer(question: string, lang: Lang): string | null {
   const t = plain(question);
 
   const apt = findApartment(t);
-  if (apt) return describeApartment(apt, lang);
+  if (apt) {
+    // "¿El A6 acepta mascotas?": apartment data plus the pets answer.
+    const pets = /\b(mascotas?|perros?|gatos?|pets?|dogs?|cats?)\b/.test(t)
+      ? lang === 'es'
+        ? '\nSí, acepta mascotas (todos nuestros apartamentos las aceptan). Avísanos al reservar.'
+        : '\nYes, it is pet-friendly (all of our apartments are). Just let us know when you book.'
+      : '';
+    return describeApartment(apt, lang) + pets;
+  }
 
   return placesAnswer(t, lang) ?? recommend(t, lang) ?? buildingList(t, lang) ?? localAnswer(question, lang);
 }
