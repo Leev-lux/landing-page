@@ -7,6 +7,31 @@ export const ui = {
     en: 'Luxury stays in Santiago, D.R.',
   },
 
+  assistant: {
+    open: { es: 'Pregúntale a Leev', en: 'Ask Leev' },
+    title: { es: 'Asistente Leev', en: 'Leev Assistant' },
+    subtitle: { es: 'Asistente virtual · Responde al instante', en: 'Virtual assistant · Instant answers' },
+    close: { es: 'Cerrar chat', en: 'Close chat' },
+    welcome: {
+      es: '¡Hola! Soy el asistente virtual de Leev. Te recomiendo apartamentos según tu viaje, te doy los datos de cada uno, te digo qué tienes cerca y respondo tus dudas sobre reservas y llegada. También puedes escribirme en inglés.',
+      en: "Hi! I'm Leev's virtual assistant. I can recommend apartments for your trip, give you the details of each one, show you what's nearby and answer questions about bookings and check-in. You can also write to me in Spanish.",
+    },
+    placeholder: { es: 'Escribe tu pregunta…', en: 'Type your question…' },
+    send: { es: 'Enviar', en: 'Send' },
+    typing: { es: 'Escribiendo', en: 'Typing' },
+    human: { es: 'Prefiero hablar con una persona por WhatsApp', en: "I'd rather talk to a person on WhatsApp" },
+    noAnswer: {
+      es: 'No tengo esa respuesta todavía. Escríbele a nuestro equipo por WhatsApp al 849-214-8400 y te ayudan enseguida.',
+      en: "I don't have that answer yet. Message our team on WhatsApp at +1 849-214-8400 and they will help you right away.",
+    },
+    suggestions: [
+      { es: 'Somos 6, ¿qué me recomiendas?', en: 'We are 6, what do you recommend?' },
+      { es: 'Supermercado cerca de Soha Panorama', en: 'Supermarket near Soha Panorama' },
+      { es: 'Rent a car en el aeropuerto', en: 'Car rental at the airport' },
+      { es: '¿A qué hora es la entrada?', en: 'What time is check-in?' },
+      { es: '¿Aceptan mascotas?', en: 'Are pets allowed?' },
+    ],
+  },
   stayTypes: {
     label: { es: 'Tipo de estadía', en: 'Type of stay' },
     all: { es: 'Todos', en: 'All' },
@@ -220,6 +245,8 @@ export const ui = {
   faq: {
     eyebrow: { es: 'Preguntas frecuentes', en: 'FAQ' },
     title: { es: 'Preguntas frecuentes', en: 'Frequently Asked Questions' },
+    more: { es: '¿No encontraste tu respuesta?', en: "Didn't find your answer?" },
+    ask: { es: 'Pregúntanos por WhatsApp', en: 'Ask us on WhatsApp' },
   },
 
   finalCta: {
@@ -254,12 +281,8 @@ export const ui = {
   legal: {
     privacyTitle: { es: 'Política de privacidad', en: 'Privacy Policy' },
     termsTitle: { es: 'Términos y condiciones', en: 'Terms and Conditions' },
-    reviewNote: {
-      es: 'Este texto es un marcador de posición editable y no constituye asesoría legal. Revíselo con un profesional antes de publicarlo.',
-      en: 'This text is an editable placeholder and does not constitute legal advice. Have it reviewed by a professional before publishing.',
-    },
     backHome: { es: 'Volver al inicio', en: 'Back to home' },
-    updated: { es: 'Última actualización: octubre 2026', en: 'Last updated: October 2026' },
+    updated: { es: 'Última actualización: diciembre 2026', en: 'Last updated: December 2026' },
   },
 
   notFound: {

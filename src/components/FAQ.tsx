@@ -1,11 +1,20 @@
 import { useState } from 'react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, MessageCircle } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
-import { faqs } from '../data/content';
+import { faqCategories, faqs, type FaqCategory } from '../data/content';
+import { whatsappPrefilled } from '../data/properties';
 
 export function FAQ() {
   const { t } = useLang();
+  const [category, setCategory] = useState<FaqCategory>(faqCategories[0].id);
   const [open, setOpen] = useState<number | null>(0);
+
+  const shown = faqs.filter((f) => f.category === category);
+
+  const choose = (id: FaqCategory) => {
+    setCategory(id);
+    setOpen(0);
+  };
 
   return (
     <section id="faq" className="scroll-mt-20 bg-warm-white py-20 lg:py-28">
@@ -15,11 +24,33 @@ export function FAQ() {
           {t(ui.faq.title)}
         </h2>
 
-        <div className="mx-auto mt-10 max-w-3xl divide-y divide-charcoal/10 border-y border-charcoal/10">
-          {faqs.map((faq, idx) => {
+        <div className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2" role="tablist">
+          {faqCategories.map((c) => {
+            const active = c.id === category;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => choose(c.id)}
+                className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${
+                  active
+                    ? 'border-charcoal bg-charcoal text-warm-white'
+                    : 'border-charcoal/15 text-charcoal/75 hover:border-charcoal/40 hover:text-charcoal'
+                }`}
+              >
+                {t(c.label)}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mx-auto mt-8 max-w-3xl divide-y divide-charcoal/10 border-y border-charcoal/10">
+          {shown.map((faq, idx) => {
             const isOpen = open === idx;
             return (
-              <div key={idx}>
+              <div key={faq.question.es}>
                 <h3>
                   <button
                     type="button"
@@ -56,6 +87,14 @@ export function FAQ() {
               </div>
             );
           })}
+        </div>
+
+        <div className="mx-auto mt-10 flex max-w-3xl flex-col items-center gap-3 text-center">
+          <p className="text-base text-charcoal/70">{t(ui.faq.more)}</p>
+          <a href={whatsappPrefilled} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <MessageCircle size={16} />
+            {t(ui.faq.ask)}
+          </a>
         </div>
       </div>
     </section>

@@ -21,6 +21,13 @@ export const privacySections: LegalSection[] = [
     },
   },
   {
+    heading: { es: 'Asistente virtual', en: 'Virtual Assistant' },
+    body: {
+      es: 'Las preguntas que escribes al Asistente Leev se usan solo para responderte en ese momento; no las guardamos ni te pedimos datos personales. Te recomendamos no escribir información sensible en el chat.',
+      en: 'The questions you type to the Leev Assistant are used only to answer you at that moment; we do not store them or ask for personal data. Please avoid typing sensitive information in the chat.',
+    },
+  },
+  {
     heading: { es: 'Enlaces a terceros', en: 'Third-Party Links' },
     body: {
       es: 'Nuestro sitio web contiene enlaces a listados de Airbnb y a otras plataformas de terceros. Leev no es responsable de las prácticas de privacidad de estos sitios externos. Te recomendamos revisar sus políticas de privacidad.',
@@ -61,15 +68,15 @@ export const termsSections: LegalSection[] = [
   {
     heading: { es: 'Naturaleza del sitio', en: 'Nature of the Website' },
     body: {
-      es: 'Este sitio web es una página promocional informativa. No constituye una plataforma de reservas ni un sistema de pago. Todas las reservas y transacciones se realizan a través de Airbnb.',
-      en: 'This website is an informational promotional page. It does not constitute a booking platform or a payment system. All reservations and transactions are carried out through Airbnb.',
+      es: 'Este sitio web es una página promocional informativa. No es una plataforma de reservas ni un sistema de pago. Las reservas se realizan a través de Airbnb o directamente con nuestro equipo por WhatsApp.',
+      en: 'This website is an informational promotional page. It is not a booking platform or a payment system. Reservations are made through Airbnb or directly with our team via WhatsApp.',
     },
   },
   {
-    heading: { es: 'Propiedad de las listings', en: 'Listing Accuracy' },
+    heading: { es: 'Información de las propiedades', en: 'Property Information' },
     body: {
-      es: 'Los detalles de cada propiedad, incluida la disponibilidad, las tarifas y las condiciones, se confirman en el anuncio correspondiente de Airbnb. Leev no se hace responsable de discrepancias entre la información mostrada aquí y la publicada en Airbnb.',
-      en: 'Property details, including availability, rates, and conditions, are confirmed on the corresponding Airbnb listing. Leev is not responsible for discrepancies between information shown here and that published on Airbnb.',
+      es: 'Los detalles de cada propiedad, incluida la disponibilidad, las tarifas y las condiciones, se confirman en el anuncio de Airbnb correspondiente o con nuestro equipo antes de reservar. Si hay alguna diferencia con lo que se muestra en este sitio, prevalece la información confirmada al reservar.',
+      en: 'Property details, including availability, rates, and conditions, are confirmed on the corresponding Airbnb listing or with our team before booking. If anything differs from what this site shows, the information confirmed at booking prevails.',
     },
   },
   {

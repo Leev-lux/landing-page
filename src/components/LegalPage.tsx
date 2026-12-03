@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { ArrowLeft, AlertTriangle } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
 import type { LegalSection } from '../data/legal';
 
@@ -14,6 +14,10 @@ export function LegalPage({ title, sections }: LegalPageProps) {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  useEffect(() => {
+    document.title = `${t(title)} | Leev Luxury Stays`;
+  }, [title, t]);
 
   return (
     <div className="min-h-screen bg-warm-white pt-[72px]">
@@ -30,13 +34,6 @@ export function LegalPage({ title, sections }: LegalPageProps) {
           {t(title)}
         </h1>
         <p className="mt-3 text-sm text-charcoal/50">{t(ui.legal.updated)}</p>
-
-        <div className="mt-8 flex items-start gap-3 rounded-xl border border-gold/30 bg-cream/60 px-5 py-4">
-          <AlertTriangle size={18} className="mt-0.5 shrink-0 text-gold-dark" aria-hidden="true" />
-          <p className="text-sm leading-relaxed text-charcoal/70">
-            {t(ui.legal.reviewNote)}
-          </p>
-        </div>
 
         <div className="mt-10 space-y-8">
           {sections.map((section, idx) => (
