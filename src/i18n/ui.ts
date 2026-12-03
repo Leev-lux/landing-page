@@ -281,12 +281,8 @@ export const ui = {
   legal: {
     privacyTitle: { es: 'Política de privacidad', en: 'Privacy Policy' },
     termsTitle: { es: 'Términos y condiciones', en: 'Terms and Conditions' },
-    reviewNote: {
-      es: 'Este texto es un marcador de posición editable y no constituye asesoría legal. Revíselo con un profesional antes de publicarlo.',
-      en: 'This text is an editable placeholder and does not constitute legal advice. Have it reviewed by a professional before publishing.',
-    },
     backHome: { es: 'Volver al inicio', en: 'Back to home' },
-    updated: { es: 'Última actualización: octubre 2026', en: 'Last updated: October 2026' },
+    updated: { es: 'Última actualización: diciembre 2026', en: 'Last updated: December 2026' },
   },
 
   notFound: {
