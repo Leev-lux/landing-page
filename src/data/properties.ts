@@ -48,7 +48,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-54195008/original/ad454885-8236-46fa-b641-8cdd2c61ffe9.jpeg?im_w=960',
     imageAlt: { es: 'Soha Suites I A11 — Soha Suites I, Santiago', en: 'Soha Suites I A11 — Soha Suites I, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/54195008',
-    unlisted: true,
   },
   {
     id: 'LEEV-02',
@@ -63,7 +62,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NTU5Mzk2NjA5NzY1OTA3NTkz/original/5e93c8d2-f865-4c20-9f03-c599eabe5598.jpeg?im_w=960',
     imageAlt: { es: 'Soha Suites I B13 — Soha Suites I, Santiago', en: 'Soha Suites I B13 — Soha Suites I, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/559396609765907593',
-    unlisted: true,
   },
   {
     id: 'LEEV-03',
@@ -78,7 +76,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/miso/Hosting-54097155/original/cc3f379a-8214-4ee1-ab45-3805d6c9e26f.jpeg?im_w=960',
     imageAlt: { es: 'Soha Suites I B14 — Soha Suites I, Santiago', en: 'Soha Suites I B14 — Soha Suites I, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/54097155',
-    unlisted: true,
   },
   {
     id: 'LEEV-04',
@@ -132,7 +129,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1442712931756921659/original/199acd5a-383e-4f06-ab29-01bcaa2b9fae.jpeg?im_w=960',
     imageAlt: { es: 'Soha Suites II C10 — Soha Suites II, Santiago', en: 'Soha Suites II C10 — Soha Suites II, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1442712931756921659',
-    unlisted: true,
   },
   {
     id: 'LEEV-08',
@@ -147,7 +143,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/miso/Hosting-970200236153044741/original/2f79fdbd-3549-47d2-b53d-5616afc916c7.jpeg?im_w=960',
     imageAlt: { es: 'Soha Suites II C14 — Soha Suites II, Santiago', en: 'Soha Suites II C14 — Soha Suites II, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/970200236153044741',
-    unlisted: true,
   },
   {
     id: 'LEEV-09',
@@ -162,7 +157,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/miso/Hosting-1162313630839868672/original/0786384c-4951-434d-84d7-df01e73dc6a7.jpeg?im_w=960',
     imageAlt: { es: 'Soha Suites II D9 — Soha Suites II, Santiago', en: 'Soha Suites II D9 — Soha Suites II, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1162313630839868672',
-    unlisted: true,
   },
   {
     id: 'LEEV-10',
@@ -177,7 +171,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/miso/Hosting-796961132636426916/original/690f7b49-cb58-4e8a-8e8f-537417c31308.jpeg?im_w=960',
     imageAlt: { es: 'Soha Panorama A2 — Soha Panorama, Santiago', en: 'Soha Panorama A2 — Soha Panorama, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/796961132636426916',
-    unlisted: true,
   },
   {
     id: 'LEEV-11',
@@ -233,7 +226,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1688728441025361991/original/05699994-275c-4058-8fa2-2dc9f258f3c0.jpeg?im_w=960',
     imageAlt: { es: 'Soha Panorama C2 — Soha Panorama, Santiago', en: 'Soha Panorama C2 — Soha Panorama, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1688728441025361991',
-    unlisted: true,
   },
   {
     id: 'LEEV-15',
@@ -273,6 +265,7 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1351486858160113261/original/62bddafd-86b2-4a93-bd9d-0b1247443208.jpeg?im_w=960',
     imageAlt: { es: 'TH Trinitaria A5 — TH Trinitaria, Santiago', en: 'TH Trinitaria A5 — TH Trinitaria, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1351486858160113261',
+    unlisted: true,
   },
   {
     id: 'LEEV-18',
@@ -287,7 +280,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/miso/Hosting-660682595089721584/original/b3b65663-a2d9-4b36-bfd1-305f00472c46.jpeg?im_w=960',
     imageAlt: { es: 'Torre Rialto B4 — Torre Rialto, Santiago', en: 'Torre Rialto B4 — Torre Rialto, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/660682595089721584',
-    unlisted: true,
   },
   {
     id: 'LEEV-19',
@@ -374,7 +366,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1674114200848615968/original/e479d82b-52e4-416e-8818-dcbc6da4bee1.jpeg?im_w=960',
     imageAlt: { es: '8 Brothers Tower B9 — 8 Brothers Tower, Santiago', en: '8 Brothers Tower B9 — 8 Brothers Tower, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1674114200848615968',
-    unlisted: true,
   },
   {
     id: 'LEEV-25',
@@ -389,7 +380,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1746506475083547797/original/4362a6c7-7702-48ff-9c8b-3d266d1d6acd.jpeg?im_w=960',
     imageAlt: { es: '8 Brothers Tower C3 — 8 Brothers Tower, Santiago', en: '8 Brothers Tower C3 — 8 Brothers Tower, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1746506475083547797',
-    unlisted: true,
   },
   {
     id: 'LEEV-26',
@@ -419,7 +409,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1775606766850390270/original/b7a02ac4-5467-43c1-81b8-336cc0a70960.jpeg?im_w=960',
     imageAlt: { es: '8 Brothers Tower D3 — 8 Brothers Tower, Santiago', en: '8 Brothers Tower D3 — 8 Brothers Tower, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1775606766850390270',
-    unlisted: true,
   },
   {
     id: 'LEEV-28',
@@ -434,7 +423,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1752254060918370410/original/95178e2d-e7d4-482c-954a-938162826ee1.jpeg?im_w=960',
     imageAlt: { es: '8 Brothers Tower D7 — 8 Brothers Tower, Santiago', en: '8 Brothers Tower D7 — 8 Brothers Tower, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1752254060918370410',
-    unlisted: true,
   },
   {
     id: 'LEEV-29',
@@ -449,7 +437,6 @@ export const properties: PropertyRecord[] = [
     image: 'https://a0.muscache.com/im/pictures/hosting/Hosting-1719601019298342905/original/e7d3c049-a730-411f-aaf3-4c96747d884a.jpeg?im_w=960',
     imageAlt: { es: '8 Brothers Tower E8 — 8 Brothers Tower, Santiago', en: '8 Brothers Tower E8 — 8 Brothers Tower, Santiago' },
     airbnbUrl: 'https://www.airbnb.com/rooms/1719601019298342905',
-    unlisted: true,
   },
   {
     id: 'LEEV-30',
