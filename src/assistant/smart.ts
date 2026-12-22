@@ -6,7 +6,7 @@
  *  4. Apartamentos de un edificio ("¿qué apartamentos tienen en Rialto?")
  * Si nada aplica, se usa la búsqueda en preguntas frecuentes (localAnswer).
  */
-import { properties, type PropertyRecord } from '../data/properties';
+import { properties, propertyTitle, type PropertyRecord } from '../data/properties';
 import { guideBuildings, guideCategories, guidePlaces, type GuideCategory } from '../data/guide';
 import { estimate, haversineKm } from '../utils/geo';
 import { localAnswer } from './knowledge';
@@ -68,8 +68,9 @@ function guestsText(p: PropertyRecord, l: Lang) {
 }
 
 function shortLine(p: PropertyRecord, l: Lang) {
-  const size = `${p.bedrooms} ${L.bedrooms[l]}${guestsText(p, l)}`.replace(/\.$/, '');
-  return `• ${p.title} — ${size}. ${bookLine(p, l)}`;
+  const rooms = l === 'en' && p.bedrooms === 1 ? 'bedroom' : l === 'en' ? 'bedrooms' : L.bedrooms[l];
+  const size = `${p.bedrooms} ${rooms}${guestsText(p, l)}`.replace(/\.$/, '');
+  return `• ${propertyTitle(p, l)} — ${size}. ${bookLine(p, l)}`;
 }
 
 /* ---------- 1. A specific apartment ---------- */
@@ -124,7 +125,7 @@ function describeApartment(p: PropertyRecord, l: Lang) {
           ...(p.guests ? [L.guests(p.guests, l)] : []),
         ];
   const where = p.location ? ` (${p.location})` : '';
-  return `${p.title}${where}: ${parts.join(', ')}.\n${bookLine(p, l)}`;
+  return `${propertyTitle(p, l)}${where}: ${parts.join(', ')}.\n${bookLine(p, l)}`;
 }
 
 /* ---------- 2. Places from the Santiago Guide ---------- */
@@ -244,10 +245,15 @@ function recommend(t: string, l: Lang): string | null {
   const who = n.people
     ? l === 'es' ? ` para ${n.people} ${n.people === 1 ? 'persona' : 'personas'}` : ` for ${n.people} ${n.people === 1 ? 'guest' : 'guests'}`
     : n.family ? (l === 'es' ? ' para tu familia' : ' for your family') : '';
+  // "6 guests (5 in total)" read like a different number of people, so say "options".
   const head =
-    l === 'es'
-      ? `Te recomiendo estas opciones${who} (${list.length} en total):`
-      : `Here are my suggestions${who} (${list.length} in total):`;
+    list.length > 4
+      ? l === 'es'
+        ? `Tenemos ${list.length} opciones${who}. Te recomiendo estas:`
+        : `We have ${list.length} options${who}. Here are my top picks:`
+      : l === 'es'
+        ? `Te recomiendo estas opciones${who}:`
+        : `Here are my suggestions${who}:`;
   const lines = list.slice(0, 4).map((p) => shortLine(p, l));
   const foot =
     l === 'es'
