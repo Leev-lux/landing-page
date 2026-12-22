@@ -1,6 +1,6 @@
 import { BedDouble, Bath, Users, DoorOpen, Sofa, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
-import { whatsappPrefilled, type PropertyRecord } from '../data/properties';
+import { propertyTitle, whatsappPrefilled, type PropertyRecord } from '../data/properties';
 import { ImagePlaceholder } from './ImagePlaceholder';
 
 interface PropertyCardProps {
@@ -70,7 +70,7 @@ export function PropertyCard({ property, lang }: PropertyCardProps) {
 
       <div className="flex flex-1 flex-col p-5 sm:p-6">
         <h3 className="text-lg font-medium leading-snug text-charcoal sm:text-xl">
-          {property.title}
+          {propertyTitle(property, lang)}
         </h3>
 
         {property.location && (

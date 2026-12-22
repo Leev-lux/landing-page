@@ -547,3 +547,42 @@ export const airbnbHostUrl = 'https://es-l.airbnb.com/users/show/438497780';
 
 export const whatsappOwners =
   'https://wa.me/18492148400?text=Hola%20Leev%2C%20tengo%20un%20apartamento%20y%20quisiera%20informaci%C3%B3n%20sobre%20la%20administraci%C3%B3n%20de%20mi%20propiedad.';
+
+/** English names for the Spanish words in apartment titles. */
+const titleEn: Record<string, string> = {
+  'Amplio y Moderno': 'Spacious & Modern',
+  'Apartamento Minimalista': 'Minimalist Apartment',
+  'Apartamento Moderno': 'Modern Apartment',
+  'Apartamento de Lujo': 'Luxury Apartment',
+  'Bonito Apartamento': 'Lovely Apartment',
+  'Cerca del Aeropuerto': 'Near the Airport',
+  'Confort Urbano': 'Urban Comfort',
+  'Cómodo Apartamento': 'Comfortable Apartment',
+  'Cómodo y Moderno': 'Comfortable & Modern',
+  'Departamento de Lujo': 'Luxury Apartment',
+  'Encantador y Acogedor': 'Charming & Cozy',
+  'Escapada Lujosa': 'Luxury Getaway',
+  'Espacio Familiar': 'Family Space',
+  'Hermosa Vista': 'Beautiful View',
+  'Hogar Familiar': 'Family Home',
+  'Lujosa Estadía': 'Luxury Stay',
+  'Lujosa Vista': 'Luxury View',
+  'Piscina en la Azotea': 'Rooftop Pool',
+  'Refugio Familiar': 'Family Retreat',
+  'Suite Especial': 'Special Suite',
+  'Tu Estancia Ideal': 'Your Ideal Stay',
+  'Vista Céntrica': 'Central View',
+  'Vista Fantástica': 'Fantastic View',
+  'Vista Increíble': 'Amazing View',
+  'Vista hacia Santiago': 'View of Santiago',
+  'Con Piscina': 'With Pool',
+};
+
+/** The apartment's name in the page language (building names stay as they are). */
+export function propertyTitle(p: PropertyRecord, lang: Lang): string {
+  if (lang === 'es') return p.title;
+  return p.title.replace(
+    new RegExp(Object.keys(titleEn).sort((a, b) => b.length - a.length).join('|'), 'g'),
+    (m) => titleEn[m],
+  );
+}

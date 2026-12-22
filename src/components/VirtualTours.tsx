@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Box } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
 import { tours } from '../data/content';
-import { properties } from '../data/properties';
+import { properties, propertyTitle } from '../data/properties';
 
 /** Builds the Matterport embed URL from a full share link or a bare model id. */
 function embedUrl(linkOrId: string): string {
@@ -12,7 +12,7 @@ function embedUrl(linkOrId: string): string {
 }
 
 export function VirtualTours() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const items = tours
     .map((tour) => ({ ...tour, property: properties.find((p) => p.airbnbId === tour.airbnbId) }))
     .filter((tour) => tour.property);
@@ -75,7 +75,7 @@ export function VirtualTours() {
               <iframe
                 key={current.matterport}
                 src={embedUrl(current.matterport)}
-                title={`${t(ui.tours.eyebrow)} — ${property.title}`}
+                title={`${t(ui.tours.eyebrow)} — ${propertyTitle(property, lang)}`}
                 className="absolute inset-0 h-full w-full"
                 allow="xr-spatial-tracking; fullscreen; gyroscope; accelerometer"
                 allowFullScreen
@@ -105,7 +105,7 @@ export function VirtualTours() {
 
           <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div>
-              <h3 className="text-lg font-medium text-charcoal sm:text-xl">{property.title}</h3>
+              <h3 className="text-lg font-medium text-charcoal sm:text-xl">{propertyTitle(property, lang)}</h3>
               {property.location && (
                 <p className="mt-1 text-sm text-charcoal/60">{property.location}</p>
               )}
