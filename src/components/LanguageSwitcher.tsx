@@ -23,7 +23,7 @@ export function LanguageSwitcher({ variant = 'light' }: { variant?: 'light' | 'd
             key={opt}
             type="button"
             onClick={() => setLang(opt)}
-            className={`rounded-full px-2.5 py-1 uppercase transition-all duration-200 ${
+            className={`min-h-[30px] min-w-[36px] rounded-full px-2.5 uppercase transition-all duration-200 ${
               active ? pillActive : pillIdle
             }`}
             aria-pressed={active}

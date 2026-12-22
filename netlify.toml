@@ -7,8 +7,19 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
-# Las páginas legales (/privacy-policy, /terms-and-conditions) las maneja la app
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Cada página se genera como HTML al compilar (scripts/prerender.mjs),
+# así que no hace falta redirigir todo a index.html: una dirección que no
+# existe muestra 404.html con el código 404 correcto.
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

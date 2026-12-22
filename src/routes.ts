@@ -23,6 +23,12 @@ export const pages: PageDef[] = [
 
 export const legalPaths = ['/privacy-policy', '/terms-and-conditions'];
 
+/** Address of one apartment's page: /estadias/<slug>. */
+export function propertySlugFromPath(path: string): string | null {
+  const m = path.replace(/\/+$/, '').match(/^\/estadias\/([a-z0-9-]+)$/);
+  return m ? m[1] : null;
+}
+
 export function pageForPath(path: string): PageDef | undefined {
   const clean = path.replace(/\/+$/, '') || '/';
   return pages.find((p) => p.path === clean);

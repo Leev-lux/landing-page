@@ -2,24 +2,45 @@ import { useEffect, useState } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import { LandingPage } from './components/LandingPage';
 import { LegalPage } from './components/LegalPage';
+import { PropertyPage } from './components/PropertyPage';
+import { NotFound } from './components/NotFound';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { Assistant } from './components/Assistant';
 import { privacySections, termsSections } from './data/legal';
+import { propertyBySlug } from './data/properties';
 import { ui } from './i18n/ui';
-import { legalPaths, navigateTo, pageForPath, type PageId } from './routes';
+import { legalPaths, navigateTo, pageForPath, propertySlugFromPath, type PageId } from './routes';
+import { initAnalytics } from './utils/analytics';
 
-type Route = PageId | 'privacy' | 'terms';
+export type Route =
+  | { kind: 'page'; page: PageId }
+  | { kind: 'property'; slug: string }
+  | { kind: 'privacy' }
+  | { kind: 'terms' }
+  | { kind: 'notfound' };
 
-function getRoute(path: string): Route {
-  if (path === '/privacy-policy') return 'privacy';
-  if (path === '/terms-and-conditions') return 'terms';
-  return pageForPath(path)?.id ?? 'home';
+export function getRoute(path: string): Route {
+  const clean = path.replace(/\/+$/, '') || '/';
+  if (clean === '/privacy-policy') return { kind: 'privacy' };
+  if (clean === '/terms-and-conditions') return { kind: 'terms' };
+  const page = pageForPath(clean);
+  if (page) return { kind: 'page', page: page.id };
+  const slug = propertySlugFromPath(clean);
+  if (slug && propertyBySlug(slug)) return { kind: 'property', slug };
+  return { kind: 'notfound' };
 }
 
-function App() {
+/** True for addresses this app renders itself (no page reload needed). */
+function isAppPath(path: string) {
+  return getRoute(path).kind !== 'notfound' || legalPaths.includes(path);
+}
+
+function App({ initialPath }: { initialPath?: string }) {
   const [route, setRoute] = useState<Route>(() =>
-    typeof window !== 'undefined' ? getRoute(window.location.pathname) : 'home',
+    getRoute(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/')),
   );
+
+  useEffect(() => initAnalytics(), []);
 
   // Back/forward buttons and in-app navigation.
   useEffect(() => {
@@ -29,6 +50,7 @@ function App() {
   }, []);
 
   // New page: start at the top, or at the requested section (#id).
+  const routeKey = JSON.stringify(route);
   useEffect(() => {
     const hash = window.location.hash.slice(1);
     requestAnimationFrame(() => {
@@ -37,7 +59,7 @@ function App() {
       if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' });
       else window.scrollTo({ top: 0, behavior: 'instant' });
     });
-  }, [route]);
+  }, [routeKey]);
 
   // Internal links (<a href="/estadias">) change page without reloading.
   useEffect(() => {
@@ -49,7 +71,7 @@ function App() {
       if (!href || !href.startsWith('/')) return;
       const [pathAndQuery, hash = ''] = href.split('#');
       const path = pathAndQuery.split('?')[0];
-      if (pageForPath(path) || legalPaths.includes(path)) {
+      if (isAppPath(path)) {
         e.preventDefault();
         navigateTo(pathAndQuery, hash);
       }
@@ -58,15 +80,20 @@ function App() {
     return () => document.removeEventListener('click', onClick);
   }, []);
 
+  let content;
+  if (route.kind === 'privacy') content = <LegalPage kind="privacy" title={ui.legal.privacyTitle} sections={privacySections} />;
+  else if (route.kind === 'terms') content = <LegalPage kind="terms" title={ui.legal.termsTitle} sections={termsSections} />;
+  else if (route.kind === 'property') content = <PropertyPage slug={route.slug} />;
+  else if (route.kind === 'notfound') content = <NotFound />;
+  else content = <LandingPage page={route.page} />;
+
+  const showHelpers = route.kind === 'page' || route.kind === 'property';
+
   return (
     <LanguageProvider>
-      {route === 'privacy' ? (
-        <LegalPage title={ui.legal.privacyTitle} sections={privacySections} />
-      ) : route === 'terms' ? (
-        <LegalPage title={ui.legal.termsTitle} sections={termsSections} />
-      ) : (
+      {content}
+      {showHelpers && (
         <>
-          <LandingPage page={route} />
           <WhatsAppButton />
           <Assistant />
         </>

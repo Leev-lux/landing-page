@@ -14,7 +14,7 @@ const navLinks: { page: PageId; href: string; label: { es: string; en: string } 
   { page: 'faq', href: '/preguntas', label: ui.nav.faq },
 ];
 
-export function Header({ current }: { current: PageId }) {
+export function Header({ current }: { current?: PageId }) {
   const { lang, t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

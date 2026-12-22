@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Car, Footprints, MapPin, Phone } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
 import {
@@ -13,6 +13,12 @@ export function SantiagoGuide() {
   const { lang, t } = useLang();
   const [buildingId, setBuildingId] = useState(guideBuildings[0].id);
   const [category, setCategory] = useState<GuideCategory | 'all'>('all');
+
+  // /guia?edificio=soha-panorama opens the guide for that building (links from apartment pages).
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('edificio');
+    if (id && guideBuildings.some((b) => b.id === id)) setBuildingId(id);
+  }, []);
 
   const building = guideBuildings.find((b) => b.id === buildingId)!;
 
@@ -131,7 +137,7 @@ export function SantiagoGuide() {
                       href={mapsUrl(p.name, p.placeId)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-charcoal/70 transition-colors hover:text-gold-dark"
+                      className="inline-flex min-h-[32px] items-center gap-1 whitespace-nowrap text-sm font-semibold text-charcoal/70 transition-colors hover:text-gold-dark"
                     >
                       <MapPin size={14} aria-hidden="true" />
                       {t(ui.guide.map)}

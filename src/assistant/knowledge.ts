@@ -10,7 +10,7 @@ import { guideBuildings, guidePlaces, guideCategories } from '../data/guide';
 
 type Lang = 'es' | 'en';
 
-const SITE = 'https://leevluxurystays.netlify.app';
+import { SITE_URL as SITE } from '../config';
 
 /** Plain-text knowledge base used as the AI system context. */
 export function buildKnowledge(): string {

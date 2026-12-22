@@ -80,17 +80,17 @@ export const ui = {
   },
 
   hero: {
-    eyebrow: { es: 'Santiago, República Dominicana', en: 'Santiago, Dominican Republic' },
+    eyebrow: { es: 'Santiago · Moca · La Romana', en: 'Santiago · Moca · La Romana' },
     title: {
       es: 'Más que una estadía. Un lugar donde sentirte en casa.',
       en: 'More than a stay. A place to feel at home.',
     },
     text: {
-      es: 'Descubre apartamentos amueblados en Santiago, República Dominicana, ideales para escapadas, viajes de trabajo, visitas familiares y estadías prolongadas. Encuentra un espacio que se adapte a tu viaje y disfruta de una forma más cómoda de hospedarte.',
-      en: 'Discover furnished apartments in Santiago, Dominican Republic, for short getaways, business trips, family visits, and extended stays. Find a space that suits your trip and enjoy a more comfortable way to stay.',
+      es: 'Apartamentos y villas amueblados para escapadas, viajes de trabajo, visitas familiares y estadías largas, con limpieza impecable, seguridad y atención personalizada de la llegada a la salida.',
+      en: 'Furnished apartments and villas for getaways, business trips, family visits and long stays, with spotless cleaning, security and personal attention from arrival to check-out.',
     },
-    primaryCta: { es: 'Explorar propiedades', en: 'Explore Properties' },
-    secondaryCta: { es: 'Contactar', en: 'Contact Us' },
+    primaryCta: { es: 'Explorar propiedades', en: 'Explore properties' },
+    secondaryCta: { es: 'Conoce Leev', en: 'Meet Leev' },
   },
 
   communities: {

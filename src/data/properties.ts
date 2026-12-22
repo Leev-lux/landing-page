@@ -10,6 +10,8 @@ export type StayTag = 'familias' | 'ejecutivos' | 'escapadas' | 'estadias-largas
 
 export interface PropertyRecord {
   id: string;
+  /** Dirección de la página del apartamento: /estadias/<slug>. */
+  slug: string;
   airbnbId: string;
   title: string;
   airbnbUrl: string;
@@ -38,6 +40,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-01',
     tags: ['familias', 'ejecutivos', 'estadias-largas'],
+    slug: 'soha-suites-i-a11',
     airbnbId: '54195008',
     title: 'Lujosa Estadía | Soha Suites I A11',
     location: 'Soha Suites I, Santiago',
@@ -52,6 +55,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-02',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-suites-i-b13',
     airbnbId: '559396609765907593',
     title: 'Vista Fantástica | Soha Suites I B13',
     location: 'Soha Suites I, Santiago',
@@ -66,6 +70,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-03',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-suites-i-b14',
     airbnbId: '54097155',
     title: 'Hermosa Vista | Soha Suites I B14',
     location: 'Soha Suites I, Santiago',
@@ -80,9 +85,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-04',
     tags: ['ejecutivos', 'estadias-largas'],
+    slug: 'soha-suites-i-c1',
     airbnbId: '545529207234719975',
     title: 'Bonito Apartamento | Soha Suites I C1',
     location: 'Soha Suites I, Santiago',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1.5,
@@ -93,9 +100,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-05',
     tags: ['familias', 'ejecutivos', 'estadias-largas'],
+    slug: 'soha-suites-ii-a5',
     airbnbId: '549129435277308587',
     title: 'Confort Urbano | Soha Suites II A5',
     location: 'Soha Suites II, Santiago',
+    guests: 4,
     bedrooms: 2,
     beds: 2,
     bathrooms: 2,
@@ -106,9 +115,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-06',
     tags: ['familias', 'ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-suites-ii-b14',
     airbnbId: '1752233341333580825',
     title: 'Lujosa Vista | Soha Suites II B14',
     location: 'Soha Suites II, Santiago',
+    guests: 4,
     bedrooms: 2,
     beds: 2,
     bathrooms: 2,
@@ -119,6 +130,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-07',
     tags: ['ejecutivos', 'estadias-largas'],
+    slug: 'soha-suites-ii-c10',
     airbnbId: '1442712931756921659',
     title: 'Apartamento Moderno | Soha Suites II C10',
     location: 'Soha Suites II, Santiago',
@@ -133,6 +145,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-08',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-suites-ii-c14',
     airbnbId: '970200236153044741',
     title: 'Vista Céntrica | Soha Suites II C14',
     location: 'Soha Suites II, Santiago',
@@ -147,6 +160,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-09',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-suites-ii-d9',
     airbnbId: '1162313630839868672',
     title: 'Vista Increíble | Soha Suites II D9',
     location: 'Soha Suites II, Santiago',
@@ -161,6 +175,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-10',
     tags: ['familias', 'ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-a2',
     airbnbId: '796961132636426916',
     title: 'Tu Estancia Ideal | Soha Panorama A2',
     location: 'Soha Panorama, Santiago',
@@ -175,9 +190,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-11',
     tags: ['familias', 'ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-a07',
     airbnbId: '545498928051919866',
     title: 'Soha Panorama A07',
     location: 'Soha Panorama, Santiago',
+    guests: 4,
     bedrooms: 2,
     beds: 2,
     bathrooms: 2.5,
@@ -188,9 +205,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-12',
     tags: ['familias', 'ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-a14',
     airbnbId: '655753195260415817',
     title: 'Encantador y Acogedor | Soha Panorama A14',
     location: 'Soha Panorama, Santiago',
+    guests: 4,
     bedrooms: 2,
     beds: 2,
     bathrooms: 2,
@@ -201,6 +220,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-13',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-b1',
     airbnbId: '1375539035192677827',
     title: 'Apartamento de Lujo | Soha Panorama B1',
     location: 'Soha Panorama, Santiago',
@@ -216,6 +236,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-14',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-c2',
     airbnbId: '1688728441025361991',
     title: 'Apartamento Minimalista | Soha Panorama C2',
     location: 'Soha Panorama, Santiago',
@@ -230,9 +251,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-15',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-c13',
     airbnbId: '786820800834863617',
     title: 'Departamento de Lujo | Soha Panorama C13',
     location: 'Soha Panorama, Santiago',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1.5,
@@ -243,9 +266,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-16',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'soha-panorama-d2',
     airbnbId: '692030630299002134',
     title: 'Apartamento de Lujo | Soha Panorama D2',
     location: 'Soha Panorama, Santiago',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 0.5,
@@ -256,9 +281,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-17',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'th-trinitaria-a5',
     airbnbId: '1351486858160113261',
     title: 'Piscina en la Azotea | TH Trinitaria A5',
     location: 'TH Trinitaria, Santiago',
+    guests: 3,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1.5,
@@ -270,6 +297,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-18',
     tags: ['familias', 'ejecutivos', 'estadias-largas'],
+    slug: 'torre-rialto-b4',
     airbnbId: '660682595089721584',
     title: 'Amplio y Moderno | Torre Rialto B4',
     location: 'Torre Rialto, Santiago',
@@ -284,6 +312,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-19',
     tags: ['ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'torre-rialto-c13',
     airbnbId: '1064398121899183759',
     title: 'Vista Increíble | Torre Rialto C13',
     location: 'Torre Rialto, Santiago',
@@ -299,6 +328,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-20',
     tags: ['familias', 'ejecutivos', 'escapadas', 'estadias-largas'],
+    slug: 'torre-barletta-a10',
     airbnbId: '1131828491006453848',
     title: 'Vista hacia Santiago | Torre Barletta A10',
     location: 'Torre Barletta, Santiago',
@@ -314,9 +344,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-21',
     tags: ['familias', 'estadias-largas'],
+    slug: '8-brothers-tower-a5',
     airbnbId: '1769816300096020740',
     title: 'Hogar Familiar | 8 Brothers Tower A5',
     location: '8 Brothers Tower, Santiago',
+    guests: 6,
     bedrooms: 3,
     beds: 3,
     bathrooms: 2.5,
@@ -327,6 +359,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-22',
     tags: ['familias', 'estadias-largas'],
+    slug: '8-brothers-tower-a6',
     airbnbId: '1766902402599087141',
     title: 'Espacio Familiar | 8 Brothers Tower A6',
     location: '8 Brothers Tower, Santiago',
@@ -341,6 +374,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-23',
     tags: ['familias', 'estadias-largas'],
+    slug: '8-brothers-tower-a8',
     airbnbId: '1766035551796424984',
     title: 'Refugio Familiar | 8 Brothers Tower A8',
     location: '8 Brothers Tower, Santiago',
@@ -356,6 +390,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-24',
     tags: ['familias', 'escapadas', 'estadias-largas'],
+    slug: '8-brothers-tower-b9',
     airbnbId: '1674114200848615968',
     title: 'Vista Increíble | 8 Brothers Tower B9',
     location: '8 Brothers Tower, Santiago',
@@ -370,6 +405,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-25',
     tags: ['estadias-largas'],
+    slug: '8-brothers-tower-c3',
     airbnbId: '1746506475083547797',
     title: 'Cómodo Apartamento | 8 Brothers Tower C3',
     location: '8 Brothers Tower, Santiago',
@@ -384,6 +420,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-26',
     tags: ['estadias-largas'],
+    slug: '8-brothers-tower-c8',
     airbnbId: '1732107288892967637',
     title: 'Cerca del Aeropuerto | 8 Brothers Tower C8',
     location: '8 Brothers Tower, Santiago',
@@ -399,6 +436,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-27',
     tags: ['escapadas', 'estadias-largas'],
+    slug: '8-brothers-tower-d3',
     airbnbId: '1775606766850390270',
     title: 'Escapada Lujosa | 8 Brothers Tower D3',
     location: '8 Brothers Tower, Santiago',
@@ -413,6 +451,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-28',
     tags: ['estadias-largas'],
+    slug: '8-brothers-tower-d7',
     airbnbId: '1752254060918370410',
     title: 'Cómodo y Moderno | 8 Brothers Tower D7',
     location: '8 Brothers Tower, Santiago',
@@ -427,6 +466,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-29',
     tags: ['familias', 'escapadas', 'estadias-largas'],
+    slug: '8-brothers-tower-e8',
     airbnbId: '1719601019298342905',
     title: 'Vista Increíble | 8 Brothers Tower E8',
     location: '8 Brothers Tower, Santiago',
@@ -441,9 +481,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-30',
     tags: ['escapadas'],
+    slug: 'villas-sixteen-suite-especial-01',
     airbnbId: '792636543021249639',
     title: 'Suite Especial 01 | Villas Sixteen',
     location: 'Villas Sixteen, Moca',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1,
@@ -454,9 +496,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-31',
     tags: ['escapadas'],
+    slug: 'villas-sixteen-suite-especial-02',
     airbnbId: '1015810667406770695',
     title: 'Suite Especial 02 | Villas Sixteen',
     location: 'Villas Sixteen, Moca',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1,
@@ -467,9 +511,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-32',
     tags: ['escapadas'],
+    slug: 'villas-sixteen-suite-superior-03',
     airbnbId: '1086948751039018652',
     title: 'Suite Superior 03 | Villas Sixteen',
     location: 'Villas Sixteen, Moca',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1,
@@ -480,9 +526,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-33',
     tags: ['escapadas'],
+    slug: 'villas-sixteen-suite-superior-04',
     airbnbId: '1087594010023957905',
     title: 'Suite Superior 04 | Villas Sixteen',
     location: 'Villas Sixteen, Moca',
+    guests: 2,
     bedrooms: 1,
     beds: 1,
     bathrooms: 1,
@@ -493,6 +541,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-34',
     tags: ['escapadas'],
+    slug: 'villa-premium-plus-09',
     airbnbId: '1087604413890329548',
     title: 'Villa Premium Plus 09 | Con Piscina',
     location: 'Villas Sixteen, Moca',
@@ -508,6 +557,7 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-35',
     tags: ['escapadas'],
+    slug: 'villa-premium-plus-10',
     airbnbId: '1087640454124344686',
     title: 'Villa Premium Plus 10 | Con Piscina',
     location: 'Villas Sixteen, Moca',
@@ -523,9 +573,11 @@ export const properties: PropertyRecord[] = [
   {
     id: 'LEEV-36',
     tags: ['familias', 'escapadas'],
+    slug: 'villa-santorini',
     airbnbId: '1429711843610828548',
     title: 'Villa Santorini',
     location: 'La Romana',
+    guests: 10,
     bedrooms: 6,
     beds: 6,
     bathrooms: 4.5,
@@ -586,3 +638,20 @@ export function propertyTitle(p: PropertyRecord, lang: Lang): string {
     (m) => titleEn[m],
   );
 }
+
+/** Edificio o conjunto (la parte de la ubicación antes de la coma). */
+export function buildingOf(p: PropertyRecord): string {
+  return (p.location ?? '').split(',')[0].trim();
+}
+
+/** Ciudad del apartamento, para los filtros. */
+export function cityOf(p: PropertyRecord): string {
+  const parts = (p.location ?? '').split(',');
+  return (parts[1] ?? parts[0]).trim();
+}
+
+export function propertyBySlug(slug: string): PropertyRecord | undefined {
+  return properties.find((p) => p.slug === slug);
+}
+
+export const propertyPath = (p: PropertyRecord) => `/estadias/${p.slug}`;

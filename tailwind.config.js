@@ -14,12 +14,7 @@ export default {
       },
       fontFamily: {
         display: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['Jost', '"Helvetica Neue"', 'Arial', 'sans-serif'],
-      },
-      // Jost se ve más pequeña que Inter al mismo tamaño: se compensan los textos.
-      fontSize: {
-        sm: ['0.9375rem', { lineHeight: '1.45rem' }], // 15px
-        base: ['1.0625rem', { lineHeight: '1.7rem' }], // 17px
+        body: ['Inter', '"Helvetica Neue"', 'Arial', 'sans-serif'],
       },
       maxWidth: {
         '8xl': '88rem',

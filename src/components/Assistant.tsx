@@ -4,6 +4,10 @@ import { useLang, ui } from '../context/LanguageContext';
 import { whatsappPrefilled } from '../data/properties';
 import { detectLang } from '../assistant/knowledge';
 import { smartAnswer } from '../assistant/smart';
+import { track } from '../utils/analytics';
+
+/** Set to false once the server says the AI is not configured. */
+let aiAvailable = true;
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
@@ -47,16 +51,22 @@ export function Assistant() {
     setInput('');
     setBusy(true);
 
+    track('assistant_question');
     let reply = '';
-    try {
-      const res = await fetch('/api/assistant', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: next }),
-      });
-      if (res.ok) reply = (await res.json()).reply || '';
-    } catch {
-      /* falls back below */
+    // The AI answers only when it is switched on in Netlify; after one
+    // "not available" reply the assistant stops asking for this visit.
+    if (aiAvailable) {
+      try {
+        const res = await fetch('/api/assistant', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ messages: next }),
+        });
+        if (res.ok) reply = (await res.json()).reply || '';
+        else if (res.status === 503 || res.status === 404) aiAvailable = false;
+      } catch {
+        aiAvailable = false;
+      }
     }
     if (!reply) {
       // Without AI: answer from the FAQ, or hand over to the team.
