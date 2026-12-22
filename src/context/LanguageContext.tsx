@@ -38,11 +38,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     // The tab title is set by each page (LandingPage / LegalPage).
-    setMetaDescription(
-      lang === 'es'
-        ? 'Descubre apartamentos amueblados en Santiago, República Dominicana, para estadías cortas y largas con Leev Luxury Stays.'
-        : 'Discover furnished apartments in Santiago, Dominican Republic, for short-term and long-term stays with Leev Luxury Stays.',
-    );
+    // Title and description: each page sets them (see useSeo in src/seo.ts).
   }, [lang]);
 
   const setLang = useCallback((l: Lang) => {
@@ -79,15 +75,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
-function setMetaDescription(content: string) {
-  let tag = document.querySelector('meta[name="description"]');
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute('name', 'description');
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
-}
 
 export function useLang(): LangContextValue {
   const ctx = useContext(LangContext);

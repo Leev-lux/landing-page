@@ -1,85 +1,90 @@
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import { useLang, ui } from '../context/LanguageContext';
-import { whatsappPrefilled } from '../data/properties';
+import { SLOGAN } from '../config';
+import { stats } from '../data/stats';
 import { scrollToSection } from '../utils/scroll';
+import { Picture } from './Picture';
 
 export function Hero() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const es = lang === 'es';
 
   return (
     <section id="inicio" className="relative overflow-hidden bg-cream pt-[72px]">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_70%_0%,rgba(198,167,123,0.12),transparent)]" />
-      <div className="container-leev grid items-center gap-10 py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
-        <div className="lg:col-span-6 xl:col-span-6">
-          <p className="section-eyebrow animate-fade-up">{t(ui.hero.eyebrow)}</p>
-          <h1
-            className="animate-fade-up text-[34px] font-medium leading-[1.15] text-charcoal sm:text-[42px] lg:text-[56px] lg:leading-[1.1]"
-            style={{ animationDelay: '60ms' }}
-          >
+      <div className="container-leev grid items-center gap-12 pb-16 pt-10 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-16">
+        <div className="lg:col-span-5">
+          <p className="section-eyebrow">{t(ui.hero.eyebrow)}</p>
+          <h1 className="text-[38px] font-medium leading-[1.08] tracking-[-0.01em] text-charcoal sm:text-[50px] lg:text-[58px] xl:text-[64px]">
             {t(ui.hero.title)}
           </h1>
-          <p
-            className="mt-6 max-w-xl animate-fade-up text-base leading-relaxed text-charcoal/75 sm:text-lg"
-            style={{ animationDelay: '120ms' }}
-          >
-            {t(ui.hero.text)}
-          </p>
-          <div
-            className="mt-8 flex animate-fade-up flex-col gap-3 sm:flex-row sm:items-center"
-            style={{ animationDelay: '180ms' }}
-          >
-            <button
-              type="button"
-              onClick={() => scrollToSection('propiedades')}
-              className="btn-primary group"
-            >
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-charcoal/75 sm:text-lg">{t(ui.hero.text)}</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="/estadias" className="btn-primary group">
               {t(ui.hero.primaryCta)}
-              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
-            </button>
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
             <a
-              href={whatsappPrefilled}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#conoce"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('conoce');
+              }}
               className="btn-outline"
             >
-              <MessageCircle size={16} />
               {t(ui.hero.secondaryCta)}
             </a>
           </div>
+
+          <dl className="mt-10 grid max-w-md grid-cols-3 border-t border-charcoal/10 pt-6">
+            <div>
+              <dt className="text-xs text-charcoal/60">{es ? 'Alojamientos' : 'Stays'}</dt>
+              <dd className="mt-1 font-display text-2xl font-semibold text-charcoal">{stats.stays}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-charcoal/60">{es ? 'Ciudades' : 'Cities'}</dt>
+              <dd className="mt-1 font-display text-2xl font-semibold text-charcoal">{stats.cities}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-charcoal/60">{es ? `${stats.reviews} reseñas` : `${stats.reviews} reviews`}</dt>
+              <dd className="mt-1 flex items-center gap-1 font-display text-2xl font-semibold text-charcoal">
+                <Star size={16} className="fill-gold text-gold" aria-hidden="true" />
+                {stats.rating.toFixed(2)}
+                <span className="sr-only">{es ? 'de calificación promedio en Airbnb' : 'average rating on Airbnb'}</span>
+              </dd>
+            </div>
+          </dl>
+          <p className="mt-2 text-xs text-charcoal/50">
+            {es ? 'Calificación promedio de nuestros anuncios en Airbnb.' : 'Average rating across our Airbnb listings.'}
+          </p>
         </div>
 
-        <div className="lg:col-span-6 xl:col-span-6">
-          <div className="grid grid-cols-2 gap-4 sm:gap-5">
-            <div className="animate-fade-up" style={{ animationDelay: '120ms' }}>
-              <img
-                src="/a80b52d0-a8f7-4661-a536-9d436b3128a2.JPG"
-                alt="Leev Luxury Stays"
-                className="aspect-[3/4] w-full rounded-2xl object-cover shadow-sm"
-              />
-            </div>
-            <div className="mt-8 grid gap-4 sm:gap-5">
-              <div
-                className="animate-fade-up"
-                style={{ animationDelay: '200ms' }}
-              >
-                <img
-                  src="/d9113e38-c482-4cdf-81d7-ac52f782acc4.JPG"
-                  alt="Leev Luxury Stays"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover shadow-sm"
-                />
-              </div>
-              <div
-                className="animate-fade-up"
-                style={{ animationDelay: '280ms' }}
-              >
-                <img
-                  src="/IMG_93033OIcWf.jpg"
-                  alt="Leev Luxury Stays"
-                  className="aspect-[4/3] w-full rounded-2xl object-cover shadow-sm"
-                />
-              </div>
-            </div>
+        <div className="relative lg:col-span-7">
+          <div className="overflow-hidden rounded-[28px] bg-beige/50">
+            <Picture
+              name="sala-vista-ciudad"
+              widths={[640, 1160]}
+              width={1160}
+              height={869}
+              sizes="(min-width: 1024px) 56vw, 92vw"
+              alt={es ? 'Sala amplia de un apartamento Leev con vista a la ciudad' : 'Spacious living room of a Leev apartment with a city view'}
+              className="aspect-[4/3] h-full w-full object-cover"
+              priority
+            />
           </div>
+          <figure className="absolute -bottom-6 left-4 hidden w-[44%] max-w-[300px] rounded-2xl bg-warm-white p-2.5 shadow-[0_24px_50px_-28px_rgba(34,51,42,0.45)] sm:block lg:-left-10">
+            <Picture
+              name="entrada-edificio"
+              widths={[480, 960]}
+              width={960}
+              height={638}
+              sizes="300px"
+              alt={es ? 'Entrada de una propiedad Leev' : 'Entrance of a Leev property'}
+              className="aspect-[3/2] w-full rounded-xl object-cover"
+            />
+            <figcaption className="px-1.5 pb-1 pt-2.5 font-display text-[15px] font-semibold italic text-forest">
+              {t(SLOGAN)}
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

@@ -26,13 +26,13 @@ export function SectionTeasers() {
       href: '/guia',
       title: ui.nav.guide,
       text: ui.teasers.guide,
-      image: '/IMG_93033OIcWf.jpg',
+      image: '/images/balcon-vista-480.jpg',
     },
     {
       href: '/galeria',
       title: ui.nav.gallery,
       text: ui.teasers.gallery,
-      image: '/COMEDOR.jpg.jpeg',
+      image: '/images/comedor-640.jpg',
     },
   ];
 

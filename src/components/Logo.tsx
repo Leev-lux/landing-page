@@ -1,16 +1,18 @@
 interface LogoProps {
   className?: string;
-  variant?: 'dark' | 'light';
 }
-
-const logoSrc = '/Imagen_7-21-26_a_las_12.52_p.m..png';
 
 export function Logo({ className = '' }: LogoProps) {
   return (
-    <img
-      src={logoSrc}
-      alt="Leev Luxury Stays"
-      className={`h-14 w-14 object-contain ${className}`}
-    />
+    <picture>
+      <source type="image/webp" srcSet="/images/logo-leev-112.webp" />
+      <img
+        src="/images/logo-leev-112.png"
+        alt="Leev Luxury Stays"
+        width={56}
+        height={56}
+        className={`h-14 w-14 object-contain ${className}`}
+      />
+    </picture>
   );
 }

@@ -75,7 +75,7 @@ export const services: ServiceItem[] = [
     ctaLabel: { es: '', en: '' },
     ctaHref: '',
     ctaType: 'anchor',
-    image: '/servicios/limpieza.jpg',
+    image: '/images/limpieza-736.jpg',
     imageAlt: { es: 'Artículos de limpieza junto a un cuadro con el logo de Leev', en: 'Cleaning supplies next to a framed Leev logo' },
   },
 ];
